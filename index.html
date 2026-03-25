@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kitten Training Game</title>
+  <style>
+    body {
+      background: #f1e6fc;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .kitten-img {
+      margin-top: 30px;
+      width: 180px;
+      filter: drop-shadow(0 5px 14px rgba(0,0,0,0.27));
+    }
+    .stats, .actions {
+      margin: 24px 0;
+      padding: 18px;
+      background: #fff4fe;
+      border-radius: 17px;
+      box-shadow: 0 2px 10px #dabaff55;
+      width: 300px;
+      text-align: center;
+    }
+    .actions button {
+      margin: 0 10px;
+      font-size: 18px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 7px;
+      background: #dabaff;
+      color: #393156;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .actions button:hover {
+      background: #bc8dfb;
+    }
+    .message {
+      margin: 12px 0 0;
+      font-style: italic;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kitten Training Game</h1>
+  <img class="kitten-img" src="https://cdn.pixabay.com/photo/2017/11/09/21/41/cat-2934720_960_720.png" alt="Cute kitten" />
+  <div class="stats">
+    <p><strong>Happiness:</strong> <span id="happiness">50</span></p>
+    <p><strong>Energy:</strong> <span id="energy">50</span></p>
+    <p><strong>Tricks Learned:</strong> <span id="tricks">0</span></p>
+  </div>
+  <div class="actions">
+    <button onclick="petKitten()">Pet</button>
+    <button onclick="feedKitten()">Feed</button>
+    <button onclick="teachTrick()">Teach Trick</button>
+  </div>
+  <div class="message" id="message"></div>
+  <script>
+    let happiness = 50;
+    let energy = 50;
+    let tricks = 0;
+
+    function updateStats() {
+      document.getElementById('happiness').innerText = happiness;
+      document.getElementById('energy').innerText = energy;
+      document.getElementById('tricks').innerText = tricks;
+    }
+
+    function setMessage(msg) {
+      document.getElementById('message').innerText = msg;
+    }
+
+    function petKitten() {
+      happiness = Math.min(happiness + 5, 100);
+      setMessage('Purr! Your kitten is happier.');
+      updateStats();
+    }
+
+    function feedKitten() {
+      if (energy >= 100) {
+        setMessage('Your kitten is full and doesn\'t want more food.');
+        return;
+      }
+      energy = Math.min(energy + 10, 100);
+      happiness = Math.min(happiness + 2, 100);
+      setMessage('Yum! Your kitten enjoyed the food.');
+      updateStats();
+    }
+
+    function teachTrick() {
+      if (energy < 20) {
+        setMessage('Too tired to learn. Feed your kitten first!');
+        return;
+      }
+      energy -= 20;
+      if (Math.random() < 0.5 + (happiness/200)) { // Happier = easier to learn
+        tricks++;
+        happiness = Math.min(happiness + 10, 100);
+        setMessage('Success! Your kitten learned a new trick.');
+      } else {
+        setMessage('Try again! Your kitten needs more happiness or energy.');
+      }
+      updateStats();
+    }
+
+    updateStats();
+  </script>
+</body>
+</html>
